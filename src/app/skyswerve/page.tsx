@@ -1,9 +1,11 @@
 import type { Metadata } from 'next'
 import {
-  ArrowLeft, Clock, Coins, Crosshair, Download, Flame, Gamepad2, Info, Pointer,
+  ArrowLeft, BadgeCheck, Clock, Coins, Crosshair, Download, Flame, Gamepad2, Info, Pointer,
   RefreshCw, ShieldCheck, Sparkles, Star, Trophy, Tv, Wallet, Zap,
 } from 'lucide-react'
 import AndroidNote from './AndroidNote'
+import SkyBackground from './SkyBackground'
+import { DownloadButton, FloatingIcon, HeroBanner, LetterTitle, LoopPlane, MotionRoot, Orbs, Reveal, ShotFan, Stagger, StaggerItem, Steps } from './motion'
 
 // Sky Swerve: our Android game. Same content as the ViewFi /skyswerve page.
 // The APK itself is served by the ViewFi site, so a new version only has to be
@@ -63,148 +65,152 @@ const NOTES = [
 
 const GRAD = 'linear-gradient(135deg, #f97316, #db2777)'
 
-function DownloadButton({ big = false }: { big?: boolean }) {
-  return (
-    <a
-      href={APK_URL}
-      download="SkySwerve.apk"
-      className={`inline-flex items-center justify-center gap-2 rounded-xl font-bold text-white transition hover:brightness-110 ${big ? 'px-6 py-3.5 text-base' : 'px-5 py-3 text-sm'}`}
-      style={{ background: GRAD, boxShadow: '0 8px 24px rgba(219,39,119,.3)' }}
-    >
-      <Download size={big ? 20 : 18} /> Download APK
-    </a>
-  )
-}
-
-function Steps({ items }: { items: { title: string; text: React.ReactNode }[] }) {
-  return (
-    <ol className="grid gap-4">
-      {items.map((s, i) => (
-        <li key={s.title} className="flex gap-3 items-start">
-          <span className="w-7 h-7 shrink-0 rounded-full grid place-items-center text-[13px] font-extrabold text-orange-400 bg-orange-500/15">{i + 1}</span>
-          <div>
-            <strong className="block text-sm">{s.title}</strong>
-            <p className="mt-1 text-[13px] leading-relaxed text-gray-400 [&_b]:text-gray-200">{s.text}</p>
-          </div>
-        </li>
-      ))}
-    </ol>
-  )
-}
-
+// Solid enough to read over the moving sky; the blur is kept for bigger
+// screens only, so phones stay smooth.
 function Card({ children, className = '' }: { children: React.ReactNode; className?: string }) {
-  return <section className={`glass rounded-3xl p-5 sm:p-7 ${className}`}>{children}</section>
+  return <section className={`rounded-3xl p-5 sm:p-7 border border-white/10 bg-[#12121f]/80 sm:bg-[#12121f]/60 sm:backdrop-blur-md ${className}`}>{children}</section>
 }
 
 function Heading({ Icon, children }: { Icon: typeof Info; children: React.ReactNode }) {
   return (
     <h2 className="flex items-center gap-2 text-lg font-bold mb-4">
-      <Icon size={20} className="text-orange-400" /> {children}
+      <span className="w-8 h-8 rounded-lg grid place-items-center bg-orange-500/15"><Icon size={18} className="text-orange-400" /></span> {children}
     </h2>
   )
 }
 
+const CHIPS = [
+  { Icon: BadgeCheck, text: 'Free to play' },
+  { Icon: Gamepad2, text: 'No account needed to play' },
+  { Icon: Coins, text: 'Collect coins after a round' },
+]
+
 export default function SkySwervePage() {
   return (
-    <main className="min-h-screen text-white" style={{ background: '#0D0D1A' }}>
-      <header className="sticky top-0 z-30 glass-strong">
-        <div className="max-w-5xl mx-auto px-4 h-14 flex items-center justify-between gap-3">
-          <a href="/" className="flex items-center gap-2 min-w-0 text-gray-300 hover:text-white transition">
-            <ArrowLeft size={16} />
-            <img src="/logo-light.svg" alt="Radical Brothers Inc." width={28} height={28} />
-            <span className="font-mono text-xs tracking-[3px] hidden sm:inline">RADICAL BROTHERS</span>
-          </a>
-          <span className="flex items-center gap-2 font-semibold text-sm">
-            <img src="/skyswerve/icon.png" alt="" width={22} height={22} className="rounded-md" /> Sky Swerve
-          </span>
-          <a href={APK_URL} download="SkySwerve.apk" className="flex items-center gap-1.5 text-xs font-bold px-3 py-1.5 rounded-full text-white" style={{ background: GRAD }}>
-            <Download size={14} /> Get
-          </a>
-        </div>
-      </header>
+    <MotionRoot>
+      <main className="relative min-h-screen text-white overflow-x-hidden" style={{ background: 'radial-gradient(ellipse 120% 60% at 50% 0%, #2a1433 0%, #0D0D1A 60%)' }}>
+        <Orbs />
+        <SkyBackground />
 
-      <div className="max-w-5xl mx-auto px-4 py-8 sm:py-12 grid gap-6">
-        {/* Hero */}
-        <section className="relative overflow-hidden rounded-3xl border border-white/10">
-          <img src="/skyswerve/banner.jpg" alt="Sky Swerve: a paper plane escaping homing missiles over a sunset sky" className="w-full aspect-[1024/500] object-cover" />
-          <div className="absolute inset-0" style={{ background: 'linear-gradient(180deg, rgba(13,13,26,0) 35%, rgba(13,13,26,.92) 100%)' }} />
-        </section>
+        <header className="sticky top-0 z-30 glass-strong">
+          <div className="max-w-5xl mx-auto px-4 h-14 flex items-center justify-between gap-3">
+            <a href="/" className="flex items-center gap-2 min-w-0 text-gray-300 hover:text-white transition">
+              <ArrowLeft size={16} />
+              <img src="/logo-light.svg" alt="Radical Brothers Inc." width={28} height={28} />
+              <span className="font-mono text-xs tracking-[3px] hidden sm:inline">RADICAL BROTHERS</span>
+            </a>
+            <span className="flex items-center gap-2 font-semibold text-sm">
+              <img src="/skyswerve/icon.png" alt="" width={22} height={22} className="rounded-md" /> Sky Swerve
+            </span>
+            <a href={APK_URL} download="SkySwerve.apk" className="flex items-center gap-1.5 text-xs font-bold px-3 py-1.5 rounded-full text-white hover:brightness-110 transition" style={{ background: GRAD }}>
+              <Download size={14} /> Get
+            </a>
+          </div>
+        </header>
 
-        <Card className="-mt-12 sm:-mt-10 relative z-10 mx-0 sm:mx-6">
-          <div className="flex flex-col sm:flex-row gap-5 items-center sm:items-start text-center sm:text-left">
-            <img src="/skyswerve/icon.png" alt="Sky Swerve" width={96} height={96} className="w-24 h-24 rounded-[22px] shrink-0" style={{ boxShadow: '0 10px 30px rgba(219,39,119,.35)' }} />
-            <div className="flex-1 min-w-0">
-              <h1 className="text-3xl sm:text-4xl font-extrabold">Sky Swerve</h1>
-              <p className="mt-1 text-sm font-semibold text-orange-400">Missile Dodge · an Android game by Radical Brothers</p>
-              <p className="mt-3 text-sm sm:text-base leading-relaxed text-gray-400">
-                Fly a paper plane, outturn homing missiles and make them crash into each other. Watch a short video after a round to collect coins.
+        <div className="relative z-10 max-w-5xl mx-auto px-4 py-8 sm:py-12 grid gap-6">
+          <HeroBanner />
+
+          <Reveal delay={0.25} className="-mt-12 sm:-mt-10 relative z-10 mx-0 sm:mx-6">
+            <Card className="!bg-[#12121f]/90">
+              <div className="flex flex-col sm:flex-row gap-5 items-center sm:items-start text-center sm:text-left">
+                <FloatingIcon />
+                <div className="flex-1 min-w-0">
+                  <LetterTitle text="Sky Swerve" className="text-3xl sm:text-4xl font-extrabold" />
+                  <p className="mt-1 text-sm font-semibold text-orange-400">Missile Dodge · an Android game by Radical Brothers</p>
+                  <p className="mt-3 text-sm sm:text-base leading-relaxed text-gray-400">
+                    Fly a paper plane, outturn homing missiles and make them crash into each other. Watch a short video after a round to collect coins.
+                  </p>
+                  <Stagger className="mt-4 flex flex-wrap justify-center sm:justify-start gap-2">
+                    {CHIPS.map(({ Icon, text }) => (
+                      <StaggerItem key={text}>
+                        <span className="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-full bg-white/[.05] border border-white/10 text-gray-300">
+                          <Icon size={13} className="text-orange-400" /> {text}
+                        </span>
+                      </StaggerItem>
+                    ))}
+                  </Stagger>
+                  <div className="mt-5 flex flex-wrap items-center justify-center sm:justify-start gap-x-4 gap-y-2">
+                    <DownloadButton href={APK_URL} big />
+                    <span className="text-xs text-gray-500">Version {APP.version} · {APP.size} · {APP.android}</span>
+                  </div>
+                  <AndroidNote />
+                </div>
+              </div>
+            </Card>
+          </Reveal>
+
+          <Reveal>
+            <Card>
+              <Heading Icon={Sparkles}>What&apos;s inside</Heading>
+              <Stagger className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                {FEATURES.map(({ Icon, title, text }) => (
+                  <StaggerItem key={title} className="h-full">
+                    <div className="group h-full flex gap-3 items-start p-3 rounded-2xl bg-orange-500/[.06] border border-orange-500/15 hover:border-orange-400/40 hover:bg-orange-500/[.1] transition-colors">
+                      <div className="w-10 h-10 shrink-0 rounded-xl grid place-items-center text-white transition-transform duration-300 group-hover:rotate-12 group-hover:scale-110" style={{ background: GRAD }}>
+                        <Icon size={20} />
+                      </div>
+                      <div>
+                        <strong className="block text-sm">{title}</strong>
+                        <p className="mt-1 text-[13px] leading-snug text-gray-400">{text}</p>
+                      </div>
+                    </div>
+                  </StaggerItem>
+                ))}
+              </Stagger>
+            </Card>
+          </Reveal>
+
+          <ShotFan shots={SHOTS} />
+
+          <div className="grid gap-6 md:grid-cols-2">
+            <Reveal x={-30} y={0}>
+              <Card className="h-full">
+                <Heading Icon={Download}>How to install</Heading>
+                <Steps items={INSTALL} />
+              </Card>
+            </Reveal>
+            <Reveal x={30} y={0} delay={0.1}>
+              <Card className="h-full">
+                <Heading Icon={Gamepad2}>How to play and earn</Heading>
+                <Steps items={PLAY} />
+              </Card>
+            </Reveal>
+          </div>
+
+          <Reveal>
+            <Card>
+              <Heading Icon={Info}>Good to know</Heading>
+              <Stagger className="grid gap-3">
+                {NOTES.map(({ Icon, text }, i) => (
+                  <StaggerItem key={i}>
+                    <div className="flex gap-3 items-start text-sm leading-relaxed text-gray-400 [&_b]:text-gray-200">
+                      <Icon size={17} className="mt-0.5 shrink-0 text-orange-400" /> <span>{text}</span>
+                    </div>
+                  </StaggerItem>
+                ))}
+              </Stagger>
+            </Card>
+          </Reveal>
+
+          <Reveal>
+            <section className="relative overflow-hidden rounded-3xl border border-orange-500/25 p-8 sm:p-10 text-center"
+              style={{ background: 'radial-gradient(ellipse 80% 90% at 50% 0%, rgba(249,115,22,.22), transparent 70%), radial-gradient(ellipse 70% 80% at 50% 100%, rgba(219,39,119,.2), transparent 70%), rgba(18,18,31,.85)' }}>
+              <LoopPlane className="w-12 h-12 mx-auto mb-3" />
+              <h2 className="text-2xl sm:text-3xl font-extrabold">Ready to swerve?</h2>
+              <p className="mt-2 text-sm text-gray-400">Free download. Short rounds. One more try, every time.</p>
+              <div className="mt-6"><DownloadButton href={APK_URL} big /></div>
+              <p className="mt-5 text-xs text-gray-500">
+                Want more ways to earn? Try <a href="https://viewfi.radicalbrothers.in" className="text-purple-400 hover:text-purple-300 underline underline-offset-2">ViewFi</a>.
               </p>
-              <div className="mt-5 flex flex-wrap items-center justify-center sm:justify-start gap-x-4 gap-y-2">
-                <DownloadButton big />
-                <span className="text-xs text-gray-500">Version {APP.version} · {APP.size} · {APP.android}</span>
-              </div>
-              <AndroidNote />
-            </div>
-          </div>
-        </Card>
-
-        <Card>
-          <Heading Icon={Sparkles}>What&apos;s inside</Heading>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-            {FEATURES.map(({ Icon, title, text }) => (
-              <div key={title} className="flex gap-3 items-start p-3 rounded-2xl bg-orange-500/[.06] border border-orange-500/15">
-                <div className="w-10 h-10 shrink-0 rounded-xl grid place-items-center text-white" style={{ background: GRAD }}>
-                  <Icon size={20} />
-                </div>
-                <div>
-                  <strong className="block text-sm">{title}</strong>
-                  <p className="mt-1 text-[13px] leading-snug text-gray-400">{text}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </Card>
-
-        <div className="flex gap-3 overflow-x-auto pb-2 snap-x snap-mandatory sm:justify-center" aria-label="Screenshots">
-          {SHOTS.map(s => (
-            <img key={s.src} src={s.src} alt={s.alt} loading="lazy" width={360} height={640}
-              className="w-[170px] sm:w-[210px] aspect-[9/16] shrink-0 rounded-2xl snap-start border border-white/10" />
-          ))}
+            </section>
+          </Reveal>
         </div>
 
-        <div className="grid gap-6 md:grid-cols-2">
-          <Card>
-            <Heading Icon={Download}>How to install</Heading>
-            <Steps items={INSTALL} />
-          </Card>
-          <Card>
-            <Heading Icon={Gamepad2}>How to play and earn</Heading>
-            <Steps items={PLAY} />
-          </Card>
-        </div>
-
-        <Card>
-          <Heading Icon={Info}>Good to know</Heading>
-          <ul className="grid gap-3">
-            {NOTES.map(({ Icon, text }, i) => (
-              <li key={i} className="flex gap-3 items-start text-sm leading-relaxed text-gray-400 [&_b]:text-gray-200">
-                <Icon size={17} className="mt-0.5 shrink-0 text-orange-400" /> <span>{text}</span>
-              </li>
-            ))}
-          </ul>
-        </Card>
-
-        <div className="text-center py-4">
-          <DownloadButton big />
-          <p className="mt-4 text-xs text-gray-500">
-            Want more ways to earn? Try <a href="https://viewfi.radicalbrothers.in" className="text-purple-400 hover:text-purple-300 underline underline-offset-2">ViewFi</a>.
-          </p>
-        </div>
-      </div>
-
-      <footer className="border-t border-purple-500/10 py-8 px-4 text-center">
-        <span className="font-mono text-xs text-gray-600 tracking-widest">RADICAL BROTHERS INC.</span>
-      </footer>
-    </main>
+        <footer className="relative z-10 border-t border-purple-500/10 py-8 px-4 text-center">
+          <span className="font-mono text-xs text-gray-600 tracking-widest">RADICAL BROTHERS INC.</span>
+        </footer>
+      </main>
+    </MotionRoot>
   )
 }
