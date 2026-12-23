@@ -15,6 +15,7 @@ const navLinks = [
 ]
 
 // Our other pages, so visitors (and search engines) can reach them from home.
+// In the top bar only from 1280 px (xl): below that the bar has no room.
 const pageLinks = [
   { label: 'Play & Earn', href: '/earn', icon: Gamepad2 },
   { label: 'Sky Swerve', href: '/skyswerve', icon: Plane },
@@ -84,7 +85,7 @@ export default function Navbar() {
           ))}
           {pageLinks.map((link) => (
             <Link key={link.href} href={link.href}
-              className="hidden lg:inline-flex px-4 py-2 text-sm font-medium tracking-wide text-gray-400 hover:text-white transition-all duration-200 rounded-xl">
+              className="hidden xl:inline-flex whitespace-nowrap px-4 py-2 text-sm font-medium tracking-wide text-gray-400 hover:text-white transition-all duration-200 rounded-xl">
               {link.label}
             </Link>
           ))}
