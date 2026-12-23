@@ -2,6 +2,9 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { CheckCircle2, Coins, EyeOff, Hand, Loader2, MousePointerClick, PartyPopper, PauseCircle, Send, Timer } from 'lucide-react'
 import PublicEarn from './PublicEarn'
+import GameBackground from './GameBackground'
+import { motion } from 'framer-motion'
+import { Enter, MotionRoot, Orbs, Reveal, Shine } from './motion'
 import { fmt, FullscreenButton, Game, GameBrowser, GameFrame, GRAD, Header, ProgressRing, VIEWFI_URL } from './ui'
 
 // /earn?s=<token>&api=<ViewFi API>: a paid session opened from the ViewFi app.
@@ -253,8 +256,13 @@ export default function SessionEarn({ token, api, initialGames }: { token: strin
 
   const st = STATUS[status]
 
+  const fancy = phase === 'pick' || phase === 'done' || phase === 'loading'
+
   return (
-    <main className="min-h-screen text-white" style={{ background: '#0D0D1A' }}>
+    <MotionRoot>
+    <main className="relative min-h-screen text-white overflow-x-hidden" style={{ background: fancy ? 'radial-gradient(ellipse 120% 60% at 50% 0%, #1d1440 0%, #0D0D1A 60%)' : '#0D0D1A' }}>
+      {/* moving background on the menus only, never while a game runs */}
+      {fancy && <><Orbs /><GameBackground celebrate={phase === 'done'} /></>}
       {/* focus target for the activity check */}
       <button ref={pulseRef} tabIndex={-1} aria-hidden="true" className="fixed -left-[9999px] top-0 w-px h-px opacity-0" />
 
@@ -268,19 +276,22 @@ export default function SessionEarn({ token, api, initialGames }: { token: strin
       />
 
       {phase === 'loading' && (
-        <div className="py-32 flex flex-col items-center gap-3 text-gray-400">
+        <div className="relative z-10 py-32 flex flex-col items-center gap-3 text-gray-400">
           <Loader2 size={28} className="animate-spin text-purple-400" />
           <span className="text-sm">Getting your session ready…</span>
         </div>
       )}
 
       {phase === 'pick' && session && (
-        <div className="max-w-6xl mx-auto px-4 py-6 sm:py-8">
+        <div className="relative z-10 max-w-6xl mx-auto px-4 py-6 sm:py-8">
           {/* Session card */}
+          <Enter>
           <section className="relative overflow-hidden rounded-3xl border border-purple-500/20 p-5 sm:p-7 mb-8"
-            style={{ background: 'radial-gradient(ellipse 80% 120% at 0% 0%, rgba(108,63,232,.28), transparent 60%), radial-gradient(ellipse 60% 100% at 100% 100%, rgba(16,185,129,.16), transparent 60%), rgba(255,255,255,.02)' }}>
+            style={{ background: 'radial-gradient(ellipse 80% 120% at 0% 0%, rgba(108,63,232,.28), transparent 60%), radial-gradient(ellipse 60% 100% at 100% 100%, rgba(16,185,129,.16), transparent 60%), rgba(20,20,42,.88)' }}>
             <div className="flex flex-col sm:flex-row items-center gap-6">
-              {ring(112, 9, true)}
+              <motion.div initial={{ scale: 0.4, rotate: -90, opacity: 0 }} animate={{ scale: 1, rotate: 0, opacity: 1 }} transition={{ delay: 0.15, type: 'spring', stiffness: 160, damping: 14 }}>
+                {ring(112, 9, true)}
+              </motion.div>
               <div className="flex-1 text-center sm:text-left">
                 <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-300"><CheckCircle2 size={14} /> Your session is ready</span>
                 <h1 className="mt-2 text-2xl sm:text-3xl font-extrabold">Play {required} seconds, earn <span className="text-transparent bg-clip-text" style={{ backgroundImage: 'linear-gradient(90deg,#A78BFA,#34D399)' }}>{fmt(session.reward)} {cur}</span></h1>
@@ -294,15 +305,17 @@ export default function SessionEarn({ token, api, initialGames }: { token: strin
                 { Icon: Hand, text: 'Keep tapping or using the keys in the game' },
                 { Icon: EyeOff, text: 'Switching tabs or locking the phone pauses the timer' },
                 { Icon: Timer, text: 'When the ring is full, the reward is added' },
-              ].map(({ Icon, text }) => (
-                <div key={text} className="flex items-center gap-2.5 rounded-xl px-3 py-2.5 bg-black/20 border border-white/[.06] text-xs text-gray-300">
+              ].map(({ Icon, text }, i) => (
+                <motion.div key={text} className="flex items-center gap-2.5 rounded-xl px-3 py-2.5 bg-black/20 border border-white/[.06] text-xs text-gray-300"
+                  initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4 + i * 0.1 }}>
                   <Icon size={15} className="text-purple-300 shrink-0" /> {text}
-                </div>
+                </motion.div>
               ))}
             </div>
           </section>
+          </Enter>
 
-          <h2 className="text-lg font-bold mb-4">Choose a game</h2>
+          <Reveal><h2 className="text-lg font-bold mb-4">Choose a game</h2></Reveal>
           <GameBrowser games={games} onPick={pick} />
         </div>
       )}
@@ -350,23 +363,28 @@ export default function SessionEarn({ token, api, initialGames }: { token: strin
       )}
 
       {phase === 'done' && session && (
-        <div className="max-w-md mx-auto px-4 py-16">
-          <div className="relative overflow-hidden rounded-3xl border border-emerald-500/25 p-8 text-center"
-            style={{ background: 'radial-gradient(ellipse 90% 70% at 50% 0%, rgba(16,185,129,.25), transparent 70%), radial-gradient(ellipse 80% 60% at 50% 100%, rgba(108,63,232,.25), transparent 70%), rgba(255,255,255,.02)' }}>
-            <span className="mx-auto w-16 h-16 rounded-2xl grid place-items-center shadow-[0_10px_40px_rgba(16,185,129,.4)]" style={{ background: GRAD }}>
-              <PartyPopper size={30} />
-            </span>
+        <div className="relative z-10 max-w-md mx-auto px-4 py-16">
+          <motion.div initial={{ opacity: 0, scale: 0.85, y: 30 }} animate={{ opacity: 1, scale: 1, y: 0 }} transition={{ type: 'spring', stiffness: 160, damping: 16 }}
+            className="relative overflow-hidden rounded-3xl border border-emerald-500/25 p-8 text-center"
+            style={{ background: 'radial-gradient(ellipse 90% 70% at 50% 0%, rgba(16,185,129,.25), transparent 70%), radial-gradient(ellipse 80% 60% at 50% 100%, rgba(108,63,232,.25), transparent 70%), rgba(20,20,42,.9)' }}>
+            <motion.span className="mx-auto w-16 h-16 rounded-2xl grid place-items-center shadow-[0_10px_40px_rgba(16,185,129,.4)]" style={{ background: GRAD }}
+              initial={{ scale: 0, rotate: -30 }} animate={{ scale: [0, 1.2, 1], rotate: [-30, 10, 0] }} transition={{ delay: 0.2, duration: 0.7 }}>
+              <motion.span animate={{ rotate: [0, -12, 12, 0] }} transition={{ delay: 1, duration: 0.8, repeat: Infinity, repeatDelay: 2 }}>
+                <PartyPopper size={30} />
+              </motion.span>
+            </motion.span>
             <div className="mt-5 text-sm text-gray-400">Reward added</div>
-            <h1 className="mt-1 text-5xl font-extrabold text-transparent bg-clip-text" style={{ backgroundImage: 'linear-gradient(90deg,#A78BFA,#34D399)' }}>
+            <motion.h1 initial={{ scale: 0.3, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ delay: 0.45, type: 'spring', stiffness: 260, damping: 12 }}
+              className="mt-1 text-5xl font-extrabold text-transparent bg-clip-text" style={{ backgroundImage: 'linear-gradient(90deg,#A78BFA,#34D399)' }}>
               +{fmt(session.reward)}
-            </h1>
+            </motion.h1>
             <div className="mt-1 text-lg font-semibold">{cur}</div>
             <p className="mt-3 text-sm text-gray-400">Thanks for playing! It&apos;s already in your ViewFi balance.</p>
 
             {session.platform === 'web' ? (
               <>
-                <a href={session.returnUrl} className="mt-7 inline-flex items-center justify-center w-full gap-2 px-6 py-3.5 rounded-xl font-bold text-white hover:brightness-110 transition" style={{ background: GRAD }}>
-                  Back to ViewFi
+                <a href={session.returnUrl} className="relative overflow-hidden mt-7 inline-flex items-center justify-center w-full gap-2 px-6 py-3.5 rounded-xl font-bold text-white hover:brightness-110 transition" style={{ background: GRAD }}>
+                  <Shine /><span className="relative">Back to ViewFi</span>
                 </a>
                 <div className="mt-4 h-1 rounded-full bg-white/[.06] overflow-hidden">
                   <div className="h-full bg-emerald-400/70 transition-all duration-1000 ease-linear" style={{ width: `${(1 - Math.max(0, countdown) / 6) * 100}%` }} />
@@ -382,9 +400,10 @@ export default function SessionEarn({ token, api, initialGames }: { token: strin
               </>
             )}
             <a href={`${VIEWFI_URL}/play`} className="mt-4 block text-xs text-purple-400 hover:text-purple-300">Play another session</a>
-          </div>
+          </motion.div>
         </div>
       )}
     </main>
+    </MotionRoot>
   )
 }

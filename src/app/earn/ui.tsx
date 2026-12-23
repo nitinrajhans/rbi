@@ -1,5 +1,6 @@
 'use client'
 import { forwardRef, useMemo, useState } from 'react'
+import { motion } from 'framer-motion'
 import { ArrowLeft, Maximize2, Play, Search } from 'lucide-react'
 
 // Shared pieces of the Play & Earn page.
@@ -97,9 +98,15 @@ export function GameBrowser({ games, onPick, loading }: { games: Game[]; onPick:
         <div className="py-16 text-center text-gray-500 text-sm">{games.length ? 'No game matches your search.' : 'No games right now. Please try again in a few minutes.'}</div>
       ) : (
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4">
-          {shown.map(g => (
-            <button key={g.slug} onClick={() => onPick(g)}
-              className="group text-left rounded-2xl overflow-hidden bg-white/[.03] border border-white/[.07] hover:border-purple-500/50 hover:-translate-y-1 hover:shadow-[0_12px_30px_rgba(108,63,232,.25)] transition duration-200">
+          {shown.map((g, i) => (
+            <motion.button key={g.slug} onClick={() => onPick(g)}
+              initial={{ opacity: 0, y: 24, scale: 0.96 }}
+              whileInView={{ opacity: 1, y: 0, scale: 1 }}
+              viewport={{ once: true, margin: '-30px' }}
+              transition={{ duration: 0.45, delay: (i % 4) * 0.06, ease: [0.16, 1, 0.3, 1] }}
+              whileHover={{ y: -5 }}
+              whileTap={{ scale: 0.97 }}
+              className="group text-left rounded-2xl overflow-hidden bg-[#14142a]/85 border border-white/[.07] hover:border-purple-500/50 hover:shadow-[0_12px_30px_rgba(108,63,232,.3)] transition-[border-color,box-shadow] duration-200">
               <div className="relative aspect-[4/3] bg-black/40 overflow-hidden">
                 <img src={thumbUrl(g.slug)} alt="" loading="lazy" className="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
                 <div className="absolute inset-0 bg-black/0 group-hover:bg-black/35 transition grid place-items-center">
@@ -112,7 +119,7 @@ export function GameBrowser({ games, onPick, loading }: { games: Game[]; onPick:
               <div className="px-3 py-2.5">
                 <div className="text-sm font-semibold truncate">{g.title}</div>
               </div>
-            </button>
+            </motion.button>
           ))}
         </div>
       )}
