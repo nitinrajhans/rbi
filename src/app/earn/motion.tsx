@@ -48,15 +48,16 @@ export function StaggerItem({ children, className = '' }: { children: React.Reac
   )
 }
 
+// Plain gradients, not CSS blur: animating big blurred boxes took most of the frame time.
 export function Orbs() {
   return (
     <div aria-hidden className="fixed inset-0 z-0 pointer-events-none overflow-hidden">
       <motion.div animate={{ scale: [1, 1.2, 1], opacity: [0.18, 0.3, 0.18] }} transition={{ duration: 8, repeat: Infinity }}
-        className="absolute -top-32 -left-24 w-[30rem] h-[30rem] rounded-full blur-3xl" style={{ background: 'radial-gradient(circle, #6C3FE8, transparent 70%)' }} />
+        className="absolute -top-32 -left-24 w-[34rem] h-[34rem] rounded-full" style={{ background: 'radial-gradient(closest-side, #6C3FE8, #6C3FE873 45%, transparent)' }} />
       <motion.div animate={{ scale: [1.2, 1, 1.2], opacity: [0.1, 0.22, 0.1] }} transition={{ duration: 10, repeat: Infinity }}
-        className="absolute top-1/3 -right-32 w-[26rem] h-[26rem] rounded-full blur-3xl" style={{ background: 'radial-gradient(circle, #10B981, transparent 70%)' }} />
+        className="absolute top-1/3 -right-32 w-[30rem] h-[30rem] rounded-full" style={{ background: 'radial-gradient(closest-side, #10B981, #10B98173 45%, transparent)' }} />
       <motion.div animate={{ scale: [1, 1.15, 1], opacity: [0.08, 0.18, 0.08] }} transition={{ duration: 12, repeat: Infinity }}
-        className="absolute -bottom-40 left-1/4 w-[32rem] h-[32rem] rounded-full blur-3xl" style={{ background: 'radial-gradient(circle, #db2777, transparent 70%)' }} />
+        className="absolute -bottom-40 left-1/4 w-[36rem] h-[36rem] rounded-full" style={{ background: 'radial-gradient(closest-side, #db2777, #db277773 45%, transparent)' }} />
     </div>
   )
 }

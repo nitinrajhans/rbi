@@ -2,6 +2,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { CheckCircle2, Coins, EyeOff, Hand, Loader2, MousePointerClick, PartyPopper, PauseCircle, Send, Timer } from 'lucide-react'
 import PublicEarn from './PublicEarn'
+import { cleanTitle } from './games'
 import GameBackground from './GameBackground'
 import { motion } from 'framer-motion'
 import { Enter, MotionRoot, Orbs, Reveal, Shine } from './motion'
@@ -101,7 +102,7 @@ export default function SessionEarn({ token, api, initialGames }: { token: strin
         setServerSec(r.data.activeSeconds || 0)
         if (r.data.status === 'completed') { setPhase('done'); return }
         if (r.data.status !== 'pending') { setPhase('error'); setError('This session has expired.'); return }
-        setGames(r.data.games || [])
+        setGames((r.data.games || []).map(g => ({ ...g, title: cleanTitle(g.title) })))
         setPhase('pick')
       } catch {
         if (alive) { setPhase('error'); setError('Could not reach the rewards server. Please try again in a minute.') }
