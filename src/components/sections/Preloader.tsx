@@ -96,8 +96,8 @@ useEffect(() => {
   useEffect(() => {
     const timer = setTimeout(() => {
       setVisible(false)
-      setTimeout(onComplete, 800)
-    }, 4000)
+      setTimeout(onComplete, 600)
+    }, 2000)
     return () => clearTimeout(timer)
   }, [onComplete])
 
@@ -158,7 +158,7 @@ useEffect(() => {
             <motion.div
               initial={{ width: '0%' }}
               animate={{ width: '100%' }}
-              transition={{ duration: 3.8, ease: 'linear' }}
+              transition={{ duration: 1.9, ease: 'linear' }}
               style={{ height: '100%', background: '#6C3FE8', borderRadius: '2px' }}
             />
           </motion.div>

@@ -1,7 +1,7 @@
 'use client'
 import { useRef, useState } from 'react'
 import { motion, useInView } from 'framer-motion'
-import { Leaf, Shield, TrendingUp, Send, Mail, MessageCircle, ArrowRight, Star } from 'lucide-react'
+import { Leaf, Shield, TrendingUp, Send, MessageCircle, ArrowRight, Star, BadgeCheck } from 'lucide-react'
 
 export function PassiveIncome() {
   const ref = useRef(null)
@@ -52,9 +52,9 @@ export function Contact() {
   const ref = useRef(null)
   const inView = useInView(ref, { once: true, margin: '-100px' })
   const contacts = [
-    { icon: MessageCircle, label: 'Telegram', value: '@radicalbrothers_inc', href: 'https://t.me/radicalbrothers_inc', color: '#3B82F6' },
-    { icon: Mail, label: 'General Inquiries', value: 'hello@radicalbrothers.com', href: 'mailto:hello@radicalbrothers.com', color: '#8B5CF6' },
-    { icon: Send, label: 'Partnerships', value: 'partner@radicalbrothers.com', href: 'mailto:partner@radicalbrothers.com', color: '#10B981' },
+    { icon: MessageCircle, label: 'Community & Support', value: '@radsbrothers_chats', href: 'https://t.me/radsbrothers_chats', color: '#3B82F6' },
+    { icon: Send, label: 'ViewFi App', value: '@ViewFiBot', href: 'https://t.me/ViewFiBot', color: '#8B5CF6' },
+    { icon: BadgeCheck, label: 'Payout Proofs', value: '@viewfi_payouts', href: 'https://t.me/viewfi_payouts', color: '#10B981' },
   ]
   return (
     <section id="contact" ref={ref} className="py-24 px-4 relative">
@@ -76,7 +76,7 @@ export function Contact() {
           {contacts.map((c, i) => {
             const Icon = c.icon
             return (
-              <motion.a key={i} href={c.href} initial={{ opacity: 0, y: 20 }} animate={inView ? { opacity: 1, y: 0 } : {}}
+              <motion.a key={i} href={c.href} target="_blank" rel="noopener noreferrer" initial={{ opacity: 0, y: 20 }} animate={inView ? { opacity: 1, y: 0 } : {}}
                 transition={{ delay: i * 0.1 }} whileHover={{ y: -4, scale: 1.02 }}
                 className="glass-strong rounded-2xl p-5 flex flex-col items-center text-center gap-3 cursor-pointer group">
                 <div className="w-12 h-12 rounded-2xl flex items-center justify-center" style={{ background: `${c.color}20`, border: `1px solid ${c.color}40` }}>

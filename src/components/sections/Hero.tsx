@@ -415,7 +415,7 @@ return () => clearTimeout(initialDelay)
       </motion.div>
 
       {/* TICKER */}
-      <div className="relative z-10 border-t border-purple-500/10 py-3 overflow-hidden mt-8 mb-16 md:mb-0" style={{background:'#050508'}}>
+      <div className="relative z-20 border-t border-purple-500/10 py-3 overflow-hidden mt-8 mb-16 md:mb-0" style={{background:'#050508'}}>
         <div className="flex gap-12 whitespace-nowrap" style={{
             display: 'flex',
             animation: 'ticker 60s linear infinite',
