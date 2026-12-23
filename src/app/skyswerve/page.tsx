@@ -16,13 +16,22 @@ const APP = { version: '1.0', size: '16 MB', android: 'Android 8.0 or newer' }
 export const metadata: Metadata = {
   title: 'Sky Swerve — Missile Dodge for Android | Radical Brothers Inc.',
   description: 'Fly a paper plane, outturn homing missiles and make them crash into each other. Free Android game by Radical Brothers. Watch a short video after a round to collect coins.',
+  keywords: ['sky swerve', 'missile dodge', 'paper plane game', 'android game', 'free android game', 'apk download', 'radical brothers'],
+  alternates: { canonical: '/skyswerve' },
   openGraph: {
     title: 'Sky Swerve — Missile Dodge',
     description: 'Fly a paper plane, outturn homing missiles and make them crash. Free Android game.',
-    images: ['/skyswerve/banner.jpg'],
+    url: '/skyswerve',
+    images: [{ url: '/skyswerve/banner.jpg', alt: 'Sky Swerve — Missile Dodge' }],
     type: 'website',
   },
-  icons: { icon: '/skyswerve/icon.png' },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Sky Swerve — Missile Dodge',
+    description: 'Fly a paper plane, outturn homing missiles and make them crash. Free Android game.',
+    images: ['/skyswerve/banner.jpg'],
+  },
+  icons: { icon: '/skyswerve/icon.png', apple: '/skyswerve/icon.png' },
 }
 
 const FEATURES = [
