@@ -1,7 +1,8 @@
 'use client'
 import { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { Home, BarChart2, TrendingUp, Code2, User, Menu, X, Bell } from 'lucide-react'
+import Link from 'next/link'
+import { Home, BarChart2, TrendingUp, Code2, Mail, Menu, X, Bell, Gamepad2, Plane } from 'lucide-react'
 import RBILogo from '@/components/ui/RBILogo'
 import ThemeToggle from '@/components/ui/ThemeToggle'
 
@@ -10,7 +11,13 @@ const navLinks = [
   { label: 'Markets', href: '#markets', icon: BarChart2 },
   { label: 'Trading', href: '#trading', icon: TrendingUp },
   { label: 'Tech', href: '#tech', icon: Code2 },
-  { label: 'Account', href: '#contact', icon: User },
+  { label: 'Contact', href: '#contact', icon: Mail },
+]
+
+// Our other pages, so visitors (and search engines) can reach them from home.
+const pageLinks = [
+  { label: 'Play & Earn', href: '/earn', icon: Gamepad2 },
+  { label: 'Sky Swerve', href: '/skyswerve', icon: Plane },
 ]
 
 export default function Navbar() {
@@ -75,18 +82,24 @@ export default function Navbar() {
               <span className="relative z-10">{link.label}</span>
             </button>
           ))}
+          {pageLinks.map((link) => (
+            <Link key={link.href} href={link.href}
+              className="hidden lg:inline-flex px-4 py-2 text-sm font-medium tracking-wide text-gray-400 hover:text-white transition-all duration-200 rounded-xl">
+              {link.label}
+            </Link>
+          ))}
         </div>
 
         {/* CTA */}
         <div className="flex items-center gap-3">
-          <button className="text-gray-400 hover:text-white transition-colors">
+          <button className="text-gray-400 hover:text-white transition-colors" aria-label="Notifications">
             <Bell size={18} />
           </button>
             <ThemeToggle />
           <motion.button
             whileHover={{ scale: 1.04 }}
             whileTap={{ scale: 0.97 }}
-            onClick={() => handleNav('Account', '#contact')}
+            onClick={() => handleNav('Contact', '#contact')}
             className="px-5 py-2 rounded-xl bg-purple-700 hover:bg-purple-600 text-white text-sm font-semibold tracking-wide transition-all duration-200 glow-purple-sm"
           >
             Work With Us
@@ -105,16 +118,15 @@ export default function Navbar() {
             <RBILogo size={28} />
           </div>
           <div>
-       <div className="text-white font-bold text-sm tracking-wider leading-none">
+       <div className="text-white font-bold text-[13px] tracking-wide leading-none whitespace-nowrap">
            RADICAL BROTHERS <span className="text-purple-400">INC.</span>
        </div>
        <div className="text-purple-400 text-[9px] tracking-[3px] uppercase font-mono">Financial Ecosystem</div>
        </div>
         </div>
         <div className="flex items-center gap-3">
-          <Bell size={18} className="text-gray-400" />
           <ThemeToggle />
-          <button onClick={() => setMenuOpen(!menuOpen)} className="text-gray-400">
+          <button onClick={() => setMenuOpen(!menuOpen)} className="text-gray-400" aria-label={menuOpen ? 'Close menu' : 'Open menu'}>
             {menuOpen ? <X size={22} /> : <Menu size={22} />}
           </button>
         </div>
@@ -127,7 +139,7 @@ export default function Navbar() {
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
-            className="fixed top-14 left-4 right-4 z-40 glass-strong rounded-2xl p-4 md:hidden"
+            className="fixed top-14 left-4 right-4 z-40 glass-strong menu-solid rounded-2xl p-4 md:hidden"
           >
             {navLinks.map((link) => (
               <button
@@ -138,6 +150,14 @@ export default function Navbar() {
                 <link.icon size={18} className="text-purple-400" />
                 <span className="font-medium">{link.label}</span>
               </button>
+            ))}
+            <div className="my-2 h-px bg-purple-500/20" />
+            {pageLinks.map((link) => (
+              <Link key={link.href} href={link.href} onClick={() => setMenuOpen(false)}
+                className="flex items-center gap-3 w-full px-4 py-3 rounded-xl hover:bg-purple-700/20 text-gray-300 hover:text-white transition-all">
+                <link.icon size={18} className="text-emerald-400" />
+                <span className="font-medium">{link.label}</span>
+              </Link>
             ))}
           </motion.div>
         )}
